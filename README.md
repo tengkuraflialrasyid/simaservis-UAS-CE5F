@@ -15,7 +15,7 @@ admin, budi (Teknisi), sari (Teknisi), pemilik
 - POST `api/tiket/{id}/status` header `X-API-Token`, body `{"status":"Diagnosa","catatan":"..."}`
 
 ## Penggunaan AI
-Kode awal dibuat dengan Claude. Prompt utama: "buat webnya" + PDF studi kasus. (Lengkapi bagian yang kalian ubah.)
+Kode awal dibuat dengan Claude. Prompt utama: "buat webnya" + PDF studi kasus.
 
 ## Pembagian tugas
 (isi)
