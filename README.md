@@ -18,7 +18,9 @@ admin, budi (Teknisi), sari (Teknisi), pemilik
 Kode awal dibuat dengan Claude. Prompt utama: "buat webnya" + PDF studi kasus.
 
 ## Pembagian tugas
-(isi)
+1. Bagian 1 Proses Bisnis
+2. Bagian 2 Database
+3. Bagian 3 Backend atau Coding
 
 ## Struktur MVC
 - `app/models` query dan aturan data
