@@ -121,14 +121,19 @@ if ($me) {
 
                 </div>
 
-                <a
-                    class="btn btn-logout"
-                    href="?p=logout"
-                    onclick="return confirm('Apakah Anda yakin ingin keluar?')"
+                <form
+                    method="post"
+                    action="?p=logout"
+                    class="m-0"
+                    onsubmit="return confirm('Apakah Anda yakin ingin keluar?')"
                 >
-                    <i class="bi bi-box-arrow-right"></i>
-                    <span>Keluar</span>
-                </a>
+                    <?= csrf() ?>
+
+                    <button type="submit" class="btn btn-logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Keluar</span>
+                    </button>
+                </form>
 
             </div>
 
