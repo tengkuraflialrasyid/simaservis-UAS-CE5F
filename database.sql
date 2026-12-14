@@ -1,3 +1,4 @@
+SET SESSION auto_increment_increment = 1, auto_increment_offset = 1;
 CREATE DATABASE IF NOT EXISTS simaservis; USE simaservis;
 CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, nama VARCHAR(100) NOT NULL, username VARCHAR(50) UNIQUE NOT NULL, password VARCHAR(255) NOT NULL, role ENUM('Admin','Teknisi','Pemilik') NOT NULL, aktif TINYINT DEFAULT 1);
 CREATE TABLE pelanggan (id INT AUTO_INCREMENT PRIMARY KEY, nama VARCHAR(100) NOT NULL, no_hp VARCHAR(20) NOT NULL, email VARCHAR(100), alamat VARCHAR(255));
