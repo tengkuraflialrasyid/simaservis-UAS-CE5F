@@ -21,7 +21,8 @@ body {
     background: var(--latar);
 }
 
-.halaman-login {
+.halaman-login,
+.halaman-cek {
     min-height: 100vh;
     background: linear-gradient(
         135deg,
@@ -31,6 +32,64 @@ body {
         #B9A5D0 100%
     );
     background-attachment: fixed;
+}
+
+.login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    gap: 20px;
+}
+
+.login-merek {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: #fff;
+}
+
+.login-merek img {
+    width: 190px;
+    max-width: 100%;
+    margin-bottom: 15px;
+}
+
+.login-merek p {
+    max-width: 400px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #fff;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(30, 22, 71, .2);
+}
+
+.login-form form {
+    width: 100%;
+}
+
+.login-form h1 {
+    color: var(--ungu-tua);
+    font-weight: 600;
+}
+
+.login-form a {
+    color: var(--ungu-polmed);
+    text-decoration: none;
+}
+
+.login-form a:hover {
+    color: var(--ungu-tua);
 }
 
 .navbar-sima {
@@ -135,15 +194,19 @@ body {
     background: #8064A2;
 }
 
-.halaman-cek {
-    min-height: 100vh;
-    background: linear-gradient(
-        135deg,
-        #38264F 0%,
-        #604779 35%,
-        #8064A2 70%,
-        #B9A5D0 100%
-    );
+@media (max-width: 767px) {
+    .login {
+        padding: 25px 18px;
+        gap: 15px;
+    }
+
+    .login-merek img {
+        width: 160px;
+    }
+
+    .login-form {
+        padding: 25px;
+    }
 }
 
 @media print {
@@ -155,4 +218,417 @@ body {
         flex: 0 0 100%;
         max-width: 100%;
     }
+}
+
+
+/* =========================================
+   NAVBAR SIMASERVIS
+========================================= */
+
+.navbar-sima {
+    background: #38264F !important;
+    padding: 10px 0;
+    border-bottom: 3px solid #5EEAD4;
+    box-shadow: none;
+}
+
+/* BRAND */
+.brand-sima {
+    gap: 10px;
+    color: #fff !important;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255,255,255,.3);
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+}
+
+/* MENU */
+.navbar-sima .navbar-nav {
+    align-items: center;
+}
+
+.navbar-sima .nav-link {
+    color: #DCCFEA !important;
+    padding: 10px 12px !important;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px !important;
+    transition: background .2s, color .2s;
+}
+
+.navbar-sima .nav-link:hover {
+    background: rgba(255,255,255,.10);
+    color: #fff !important;
+}
+
+.navbar-sima .nav-link.active {
+    background: #8064A2;
+    color: #fff !important;
+}
+
+/* USER */
+.navbar-user {
+    border-left: 1px solid rgba(255,255,255,.2);
+    padding-left: 18px;
+}
+
+.user-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-role {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #DCCFEA;
+}
+
+/* LOGOUT */
+.btn-logout {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 4px !important;
+    padding: 7px 13px;
+    font-size: 13px;
+}
+
+.btn-logout:hover {
+    background: #fff;
+    color: #38264F;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.halaman-dashboard {
+    background: #F6F2FA;
+    min-height: 100vh;
+}
+
+.dashboard-content {
+    min-height: calc(100vh - 175px);
+    padding-top: 30px !important;
+}
+
+/* HEADING */
+.halaman-dashboard h1 {
+    color: #38264F;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.halaman-dashboard h2,
+.halaman-dashboard h3,
+.halaman-dashboard h4 {
+    color: #38264F;
+    font-weight: 600;
+}
+
+/* CARD */
+.halaman-dashboard .card {
+    border: 1px solid #E4DEF0;
+    border-radius: 7px !important;
+    box-shadow: 0 2px 5px rgba(56,38,79,.035);
+    background: #fff;
+}
+
+.halaman-dashboard .card:hover {
+    box-shadow: none;
+}
+
+/* IKON */
+.halaman-dashboard .rounded-circle,
+.halaman-dashboard .rounded-3,
+.halaman-dashboard .rounded {
+    border-radius: 6px !important;
+}
+
+/* ALERT */
+.halaman-dashboard .alert {
+    border-radius: 5px !important;
+    box-shadow: none !important;
+}
+
+/* TABLE */
+.halaman-dashboard .table {
+    vertical-align: middle;
+}
+
+.halaman-dashboard .table thead th {
+    background: #F2EDF7;
+    color: #38264F;
+    font-weight: 600;
+    border-bottom: 1px solid #E4DEF0;
+}
+
+.halaman-dashboard .table tbody td {
+    border-color: #EEE9F3;
+}
+
+/* BUTTON */
+.halaman-dashboard .btn {
+    border-radius: 5px !important;
+}
+
+/* BADGE */
+.halaman-dashboard .badge {
+    border-radius: 4px !important;
+}
+
+/* INPUT */
+.halaman-dashboard .form-control,
+.halaman-dashboard .form-select {
+    border-radius: 5px !important;
+    border-color: #DCD4E5;
+    box-shadow: none;
+}
+
+.halaman-dashboard .form-control:focus,
+.halaman-dashboard .form-select:focus {
+    border-color: #8064A2;
+    box-shadow: 0 0 0 2px rgba(128,100,162,.12);
+}
+
+/* FOOTER */
+.footer-sima {
+    color: #81758E;
+    font-size: 12px;
+    padding: 18px 0;
+    border-top: 1px solid #E4DEF0;
+}
+
+.footer-divider {
+    margin: 0 6px;
+    color: #B9A5D0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .navbar-sima .navbar-nav {
+        align-items: stretch;
+    }
+
+    .navbar-sima .nav-link {
+        padding: 10px 12px !important;
+    }
+
+    .navbar-user {
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,.2);
+        padding: 14px 0 5px;
+        justify-content: space-between;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .brand-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .dashboard-content {
+        padding-top: 20px !important;
+    }
+
+}
+
+
+/* =========================================
+   PERINGATAN STOK - PROFESSIONAL DESIGN
+========================================= */
+
+/* Hilangkan tampilan kuning membulat */
+.halaman-dashboard .alert-warning {
+    background: #FAF8F3 !important;
+    color: #51452F !important;
+    border: 1px solid #E9E3D7 !important;
+    border-left: 4px solid #B58A3A !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    padding: 14px 18px !important;
+    margin-bottom: 9px;
+}
+
+/* Teks nama barang */
+.halaman-dashboard .alert-warning strong,
+.halaman-dashboard .alert-warning b {
+    color: #38264F;
+    font-weight: 700;
+}
+
+/* Informasi jumlah stok */
+.halaman-dashboard .alert-warning span {
+    font-weight: 500;
+}
+
+/* Judul peringatan stok */
+.halaman-dashboard .card-header {
+    background: #FFFFFF;
+    color: #38264F;
+    font-weight: 600;
+    border-bottom: 1px solid #E4DEF0;
+    padding: 14px 18px;
+    border-radius: 0 !important;
+}
+
+/* Panel peringatan stok */
+.halaman-dashboard .card {
+    border-radius: 6px !important;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   TIKET SERVIS - CLEAN PROFESSIONAL STYLE
+========================================= */
+
+/* AREA TABEL */
+.halaman-dashboard .dataTables_wrapper {
+    background: #FFFFFF;
+    padding: 18px 20px;
+    border: 1px solid #E4DEF0;
+    border-radius: 4px !important;
+}
+
+/* HILANGKAN SUDUT BULAT TABEL */
+.halaman-dashboard .table,
+.halaman-dashboard .table-responsive {
+    border-radius: 0 !important;
+}
+
+.halaman-dashboard .table {
+    margin-top: 12px !important;
+    border-collapse: collapse !important;
+}
+
+/* HEADER TABEL */
+.halaman-dashboard .table thead th {
+    background: #F0EBF5 !important;
+    color: #38264F !important;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 15px;
+    border-bottom: 2px solid #DCCFEA !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+}
+
+/* ISI TABEL */
+.halaman-dashboard .table tbody td {
+    padding: 14px 15px;
+    font-size: 14px;
+    border-bottom: 1px solid #EAE6EF !important;
+    vertical-align: middle;
+}
+
+/* HOVER BARIS */
+.halaman-dashboard .table tbody tr:hover {
+    background: #F8F6FA !important;
+}
+
+/* LINK NOMOR TIKET */
+.halaman-dashboard .table tbody td a {
+    color: #8064A2;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.halaman-dashboard .table tbody td a:hover {
+    color: #38264F;
+    text-decoration: underline;
+}
+
+
+/* ======================================
+   STATUS TIKET - MINIMAL PROFESSIONAL
+====================================== */
+
+.halaman-dashboard .badge {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 10px !important;
+
+    border-radius: 3px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.4;
+
+    background: #F1F5F9 !important;
+    color: #64748B !important;
+    border: 1px solid #CBD5E1 !important;
+
+    box-shadow: none !important;
+}
+
+/* DITERIMA */
+.halaman-dashboard .badge.bg-secondary {
+    background: #F1F5F9 !important;
+    color: #64748B !important;
+    border-color: #CBD5E1 !important;
+}
+
+/* DIAGNOSA */
+.halaman-dashboard .badge.bg-info {
+    background: #EDF4FA !important;
+    color: #4776A8 !important;
+    border-color: #C9DDED !important;
+}
+
+/* DALAM PERBAIKAN */
+.halaman-dashboard .badge.bg-primary {
+    background: #F3EFF8 !important;
+    color: #8064A2 !important;
+    border-color: #DCCFEA !important;
+}
+
+/* MENUNGGU PERSETUJUAN BIAYA */
+.halaman-dashboard .badge.bg-warning {
+    background: #FBF5E9 !important;
+    color: #A47732 !important;
+    border-color: #EADBB9 !important;
+}
+
+/* SELESAI - SIAP DIAMBIL */
+.halaman-dashboard .badge.bg-success {
+    background: #EDF6F1 !important;
+    color: #36836B !important;
+    border-color: #C9E3D5 !important;
+}
+
+/* DIAMBIL */
+.halaman-dashboard .badge.bg-dark {
+    background: #F0F2F3 !important;
+    color: #52616B !important;
+    border-color: #D5DADD !important;
 }
