@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteRule ^api/(.*)$ api.php?r=$1 [QSA,L]
+<FilesMatch "\.(sql|md)$">
+Require all denied
+</FilesMatch>
