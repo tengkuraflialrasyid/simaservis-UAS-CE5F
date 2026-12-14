@@ -1,0 +1,19 @@
+{
+    "name": "simaservis/simaservis",
+    "description": "Sistem Informasi Manajemen Servis",
+    "autoload": {
+        "psr-4": {
+            "Simaservis\\Simaservis\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "joyntsya",
+            "email": "joyzebua286@gmail.com"
+        }
+    ],
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.13",
+        "dompdf/dompdf": "^3.1"
+    }
+}
