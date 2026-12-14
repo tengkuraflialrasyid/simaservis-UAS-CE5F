@@ -632,3 +632,189 @@ body {
     color: #52616B !important;
     border-color: #D5DADD !important;
 }
+
+
+/* =========================================
+   PERBAIKAN TOMBOL AKSI
+========================================= */
+
+.halaman-dashboard .kolom-aksi {
+    min-width: 145px;
+    white-space: nowrap;
+}
+
+.halaman-dashboard .aksi-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.halaman-dashboard .form-hapus {
+    display: inline-flex;
+    margin: 0;
+}
+
+.halaman-dashboard .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    min-width: 67px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 5px !important;
+    text-decoration: none !important;
+    transition: all .2s ease;
+}
+
+.halaman-dashboard .btn-action-edit {
+    background: #F1ECF7;
+    color: #70518F !important;
+    border: 1px solid #DDD0EA;
+}
+
+.halaman-dashboard .btn-action-edit:hover {
+    background: #70518F;
+    color: #FFFFFF !important;
+    border-color: #70518F;
+}
+
+.halaman-dashboard .btn-action-delete {
+    background: #FFF1F1;
+    color: #C65353;
+    border: 1px solid #F0D0D0;
+}
+
+.halaman-dashboard .btn-action-delete:hover {
+    background: #C65353;
+    color: #FFFFFF;
+    border-color: #C65353;
+}
+
+.halaman-dashboard .btn-action i {
+    font-size: 13px;
+}
+
+/* =========================================
+   PROFIL ADMIN PADA NAVBAR
+========================================= */
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 12px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(255,255,255,.2);
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #8064A2;
+    color: #FFFFFF;
+    font-size: 19px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 75px;
+}
+
+.user-name {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.user-role {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 3px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(255,255,255,.13);
+    color: #E5D9F0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+/* =========================================
+   TOMBOL KELUAR
+========================================= */
+
+.navbar-sima .btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-left: 5px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 5px !important;
+    background: rgba(255,255,255,.08);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.navbar-sima .btn-logout:hover {
+    background: #FFFFFF;
+    color: #38264F;
+    border-color: #FFFFFF;
+}
+
+.navbar-sima .btn-logout i {
+    font-size: 15px;
+}
+
+/* =========================================
+   RESPONSIVE NAVBAR DAN TABEL
+========================================= */
+
+@media (max-width: 991px) {
+
+    .navbar-user {
+        margin-left: 0;
+        padding: 14px 0 5px;
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,.2);
+    }
+
+    .navbar-user .btn-logout {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .halaman-dashboard .kolom-aksi {
+        min-width: 130px;
+    }
+
+    .halaman-dashboard .aksi-wrapper {
+        gap: 5px;
+    }
+
+    .halaman-dashboard .btn-action {
+        min-width: 60px;
+        padding: 6px 7px;
+        font-size: 11px;
+    }
+
+}
+

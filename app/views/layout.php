@@ -35,16 +35,12 @@ if ($me) {
 
     <title>SIMASERVIS - TeknoFix Medan</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- DataTables -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 
-    <!-- CSS Utama -->
     <link href="public/css/app.css" rel="stylesheet">
 </head>
 
@@ -52,15 +48,10 @@ if ($me) {
 
 <?php if ($me): ?>
 
-<!-- =================================
-     NAVBAR SIMASERVIS
-================================== -->
-
 <nav class="navbar navbar-expand-lg navbar-dark navbar-sima d-print-none">
 
     <div class="container">
 
-        <!-- LOGO DAN NAMA -->
         <a class="navbar-brand brand-sima d-flex align-items-center"
            href="index.php">
 
@@ -78,7 +69,6 @@ if ($me) {
 
         </a>
 
-        <!-- TOGGLE MOBILE -->
         <button
             class="navbar-toggler"
             type="button"
@@ -91,7 +81,6 @@ if ($me) {
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- MENU -->
         <div class="collapse navbar-collapse" id="nav">
 
             <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1 mt-3 mt-lg-0">
@@ -104,11 +93,8 @@ if ($me) {
                             class="nav-link <?= $hal === $k ? 'active' : '' ?>"
                             href="?p=<?= e($k) ?>"
                         >
-
                             <i class="bi bi-<?= e($ic) ?> me-1"></i>
-
                             <?= e($v) ?>
-
                         </a>
 
                     </li>
@@ -117,10 +103,13 @@ if ($me) {
 
             </ul>
 
-            <!-- INFORMASI PENGGUNA -->
-            <div class="navbar-user d-flex align-items-center gap-3 mt-3 mt-lg-0">
+            <div class="navbar-user">
 
-                <div class="user-info text-white text-lg-end">
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="user-info">
 
                     <span class="user-name">
                         <?= e($me['nama']) ?>
@@ -135,9 +124,10 @@ if ($me) {
                 <a
                     class="btn btn-logout"
                     href="?p=logout"
+                    onclick="return confirm('Apakah Anda yakin ingin keluar?')"
                 >
-                    <i class="bi bi-box-arrow-right me-1"></i>
-                    Keluar
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Keluar</span>
                 </a>
 
             </div>
@@ -150,21 +140,11 @@ if ($me) {
 
 <?php endif ?>
 
-
-<!-- =================================
-     KONTEN UTAMA
-================================== -->
-
 <main class="<?= $me ? 'container dashboard-content py-4' : '' ?>">
 
     <?= $isi ?>
 
 </main>
-
-
-<!-- =================================
-     FOOTER
-================================== -->
 
 <?php if ($me): ?>
 
@@ -183,11 +163,6 @@ if ($me) {
 </footer>
 
 <?php endif ?>
-
-
-<!-- =================================
-     JAVASCRIPT
-================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

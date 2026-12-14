@@ -1,3 +1,4 @@
+
 <?php
 
 $judul = [
@@ -58,11 +59,7 @@ $batas = [
 
                 <?php if ($k === 'role'): ?>
 
-                    <select
-                        class="form-select"
-                        name="role"
-                        required
-                    >
+                    <select class="form-select" name="role" required>
 
                         <?php foreach (
                             ['Admin', 'Teknisi', 'Pemilik'] as $r
@@ -81,11 +78,7 @@ $batas = [
 
                 <?php elseif ($k === 'aktif'): ?>
 
-                    <select
-                        class="form-select"
-                        name="aktif"
-                        required
-                    >
+                    <select class="form-select" name="aktif" required>
 
                         <option value="1"
                             <?= (string)($edit['aktif'] ?? 1) === '1' ? 'selected' : '' ?>>
@@ -164,7 +157,6 @@ $batas = [
             <table class="table table-hover align-middle dt w-100">
 
                 <thead>
-
                     <tr>
 
                         <?php foreach ($tampil as $k): ?>
@@ -173,10 +165,9 @@ $batas = [
 
                         <?php endforeach ?>
 
-                        <th>Aksi</th>
+                        <th class="kolom-aksi">Aksi</th>
 
                     </tr>
-
                 </thead>
 
                 <tbody>
@@ -194,9 +185,7 @@ $batas = [
                                 <?php elseif ($k === 'aktif'): ?>
 
                                     <td>
-                                        <?= $r[$k]
-                                            ? 'Aktif'
-                                            : 'Nonaktif' ?>
+                                        <?= $r[$k] ? 'Aktif' : 'Nonaktif' ?>
                                     </td>
 
                                 <?php elseif ($k === 'stok'): ?>
@@ -211,35 +200,41 @@ $batas = [
 
                             <?php endforeach ?>
 
-                            <td class="text-nowrap">
+                            <td class="kolom-aksi">
 
-                                <a
-                                    href="?p=<?= e($p) ?>&id=<?= (int)$r['id'] ?>"
-                                    class="btn btn-sm btn-outline-primary"
-                                >
-                                    <i class="bi bi-pencil"></i>
-                                    Ubah
-                                </a>
+                                <div class="aksi-wrapper">
 
-                                <form
-                                    method="post"
-                                    class="d-inline"
-                                    onsubmit="return confirm('Yakin ingin menghapus data ini?')"
-                                >
-
-                                    <?= csrf() ?>
-
-                                    <button
-                                        class="btn btn-sm btn-outline-danger"
-                                        type="submit"
-                                        name="hapus"
-                                        value="<?= (int)$r['id'] ?>"
+                                    <a
+                                        href="?p=<?= e($p) ?>&id=<?= (int)$r['id'] ?>"
+                                        class="btn btn-action btn-action-edit"
+                                        title="Ubah data"
                                     >
-                                        <i class="bi bi-trash"></i>
-                                        Hapus
-                                    </button>
+                                        <i class="bi bi-pencil-square"></i>
+                                        <span>Ubah</span>
+                                    </a>
 
-                                </form>
+                                    <form
+                                        method="post"
+                                        class="form-hapus"
+                                        onsubmit="return confirm('Yakin ingin menghapus data ini?')"
+                                    >
+
+                                        <?= csrf() ?>
+
+                                        <button
+                                            class="btn btn-action btn-action-delete"
+                                            type="submit"
+                                            name="hapus"
+                                            value="<?= (int)$r['id'] ?>"
+                                            title="Hapus data"
+                                        >
+                                            <i class="bi bi-trash3"></i>
+                                            <span>Hapus</span>
+                                        </button>
+
+                                    </form>
+
+                                </div>
 
                             </td>
 
