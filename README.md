@@ -15,7 +15,20 @@ admin, budi (Teknisi), sari (Teknisi), pemilik
 - POST `api/tiket/{id}/status` header `X-API-Token`, body `{"status":"Diagnosa","catatan":"..."}`
 
 ## Penggunaan AI
-Kode awal dibuat dengan Claude. Prompt utama: "buat webnya" + PDF studi kasus.
+
+Dalam proses pengembangan SIMASERVIS, AI generatif dimanfaatkan sebagai alat bantu untuk mendukung pengerjaan proyek, terutama dalam memahami konsep pemrograman, menganalisis kebutuhan sistem, mencari solusi terhadap kendala, serta memberikan saran perbaikan.
+
+
+**Bentuk penggunaan AI:**
+- Memberikan saran pengembangan fitur sesuai kebutuhan sistem.
+- Membantu menganalisis kesalahan dan kendala pada kode program.
+- Memberikan masukan untuk memperbaiki tampilan antarmuka menggunakan Bootstrap 5.
+- Membantu menyusun dokumentasi proyek.
+
+**Prompt utama yang digunakan:**
+- "Bantu analisis kebutuhan sistem SIMASERVIS berdasarkan studi kasus dan berikan saran pengembangan fitur yang sesuai."
+- "Jelaskan penerapan PHP dan konsep MVC pada sistem SIMASERVIS serta berikan arahan untuk memperbaiki kode yang belum sesuai."
+- "Bantu identifikasi penyebab kesalahan pada kode PHP dan berikan alternatif solusi agar fitur berjalan sesuai fungsinya."
 
 ## Pembagian tugas
 1. Bagian 1 Proses Bisnis
