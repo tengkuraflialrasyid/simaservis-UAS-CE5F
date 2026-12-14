@@ -24,11 +24,27 @@ class Tiket {
     return $i < 4 ? [STATUS[$i+1], 'Dibatalkan'] : ['Diambil'];
   }
   static function ubahStatus($id, $baru, $catatan, $uid) {
+    global $db;
     $lama = q('SELECT status FROM tiket_servis WHERE id=?', [$id])->fetchColumn();
     if (!in_array($baru, self::berikut($lama))) return false;
     if ($baru === 'Diambil' && !q('SELECT id FROM pembayaran WHERE tiket_id=?', [$id])->fetch()) return false;
-    q('UPDATE tiket_servis SET status=?, tgl_selesai=IF(?=?, NOW(), tgl_selesai) WHERE id=?', [$baru,$baru,STATUS[4],$id]);
-    self::catat($id, $baru, $catatan, $uid); return true;
+
+    $db->beginTransaction();
+    try {
+      q('UPDATE tiket_servis SET status=?, tgl_selesai=IF(?=?, NOW(), tgl_selesai) WHERE id=?', [$baru,$baru,STATUS[4],$id]);
+      if ($baru === 'Dibatalkan') {
+        // kembalikan stok suku cadang yang sudah terpakai pada tiket ini
+        q('UPDATE suku_cadang s
+           JOIN (SELECT part_id, SUM(jumlah) AS j FROM pemakaian_part WHERE tiket_id=? GROUP BY part_id) x ON x.part_id=s.id
+           SET s.stok=s.stok+x.j', [$id]);
+      }
+      self::catat($id, $baru, $catatan, $uid);
+      $db->commit();
+      return true;
+    } catch (Throwable $e) {
+      $db->rollBack();
+      return false;
+    }
   }
   static function tugaskan($id, $tek) { q('UPDATE tiket_servis SET teknisi_id=? WHERE id=?', [$tek,$id]); }
   static function jasa($id, $biaya) { q('UPDATE tiket_servis SET biaya_jasa=? WHERE id=?', [max(0,$biaya),$id]); }
