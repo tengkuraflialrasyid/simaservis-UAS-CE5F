@@ -6,6 +6,10 @@
 
     <title>Cek Status Servis</title>
 
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d6efd">
+    <link rel="apple-touch-icon" href="public/css/image/TeknoFix-Icon.png">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -19,9 +23,9 @@
 
         <div class="text-center text-white mb-4">
 
-        <img src="public/css/image/TeknoFix-Logo-Horizontal.png" 
-        alt="TeknoFix Medan" 
-        class="img-fluid mb-3" 
+        <img src="public/css/image/TeknoFix-Logo-Horizontal.png"
+        alt="TeknoFix Medan"
+        class="img-fluid mb-3"
         style="max-width: 260px;"
         >
 
@@ -33,6 +37,11 @@
                 TeknoFix Medan
             </p>
 
+        </div>
+
+        <div id="off" class="alert alert-warning py-2 small d-none">
+            <i class="bi bi-wifi-off me-1"></i>
+            Mode offline: menampilkan data terakhir yang tersimpan.
         </div>
 
         <div class="card shadow-lg">
@@ -81,6 +90,14 @@
         const no = document.getElementById('no');
         const s = document.getElementById('s');
         const h = document.getElementById('h');
+        const off = document.getElementById('off');
+
+        function tandaiOffline() {
+            off.classList.toggle('d-none', navigator.onLine);
+        }
+        window.addEventListener('online', tandaiOffline);
+        window.addEventListener('offline', tandaiOffline);
+        tandaiOffline();
 
         f.onsubmit = async ev => {
             ev.preventDefault();
@@ -122,7 +139,9 @@
                 });
 
             } catch (err) {
-                s.textContent = 'Gagal memuat data.';
+                s.textContent = navigator.onLine
+                    ? 'Gagal memuat data.'
+                    : 'Anda sedang offline dan tiket ini belum pernah dibuka sebelumnya.';
                 s.classList.add('text-danger');
             }
         };
@@ -132,6 +151,12 @@
         if (n) {
             no.value = n;
             f.requestSubmit();
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js');
+            });
         }
     </script>
 
