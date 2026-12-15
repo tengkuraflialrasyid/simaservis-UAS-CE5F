@@ -26,8 +26,8 @@
   <link href="assets/css/custom.css" rel="stylesheet">
 </head>
 
-<body class="halaman-cek tracking-hero min-vh-100 d-flex align-items-center py-4">
-  <div class="container" style="max-width: 580px;">
+<body class="halaman-cek tracking-hero min-vh-100 py-4" style="overflow-y: auto !important; height: auto !important;">
+  <div class="container my-auto" style="max-width: 580px;">
 
     <div class="text-center text-white mb-4">
       <img src="public/css/image/TeknoFix-Logo-Horizontal.png" alt="TeknoFix Medan" class="img-fluid mb-2"
