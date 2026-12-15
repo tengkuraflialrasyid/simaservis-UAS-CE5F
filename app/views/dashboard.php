@@ -1,64 +1,149 @@
-<?php $ikon = [['box-arrow-in-down', 'primary'], ['check2-circle', 'success'], ['cash-coin', 'warning']];
-$i = 0; ?>
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-  <div>
-    <h1 class="h4 text-info mb-0">Dashboard</h1>
-    <p class="text-black small mb-0">Ringkasan aktivitas operasional servis bulan ini</p>
-  </div>
-  <span class="badge text-bg-primary px-3 py-2">
-    <i class="bi bi-calendar3 me-1"></i><?= date('F Y') ?>
-  </span>
+<?php
+$ikon = [
+    ['box-arrow-in-down', 'masuk', 'Unit Masuk Bulan Ini'],
+    ['check2-circle', 'selesai', 'Unit Selesai Bulan Ini'],
+    ['cash-coin', 'pendapatan', 'Pendapatan Bulan Ini']
+];
+$i = 0;
+?>
+
+<div class="dashboard-page">
+
+    <!-- HEADER DASHBOARD -->
+    <div class="dashboard-heading">
+        <div>
+            <span class="dashboard-eyebrow">
+                <i class="bi bi-grid-1x2-fill me-1"></i>
+                RINGKASAN OPERASIONAL
+            </span>
+            <h1>Dashboard</h1>
+            <p>Pantau aktivitas dan kondisi operasional servis TeknoFix.</p>
+        </div>
+
+        <div class="dashboard-date">
+            <i class="bi bi-calendar3"></i>
+            <?= date('F Y') ?>
+        </div>
+    </div>
+
+    <!-- KARTU STATISTIK -->
+    <div class="row g-3 dashboard-statistics mb-4">
+
+        <?php foreach ($kartu as $k => $v):
+            [$ic, $class, $label] = $ikon[$i++ % 3];
+        ?>
+            <div class="col-md-4">
+                <div class="dashboard-stat-card <?= $class ?>">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon">
+                            <i class="bi bi-<?= $ic ?>"></i>
+                        </div>
+                        <span class="stat-card-label"><?= e($label) ?></span>
+                    </div>
+
+                    <div class="stat-card-value">
+    <?= e($v) ?>
 </div>
 
-<div class="row g-3 mb-4">
-  <?php foreach ($kartu as $k => $v):
-    [$ic, $wr] = $ikon[$i++ % 3]; ?>
-    <div class="col-md-4">
-      <div class="card kpi-card kpi-<?= $wr ?> h-100">
-        <div class="card-body d-flex align-items-center gap-3 p-4">
-          <div class="kpi-icon"><i class="bi bi-<?= $ic ?>"></i></div>
-          <div class="min-w-0">
-            <div class="text-muted small fw-semibold text-uppercase" style="letter-spacing:.03em"><?= e($k) ?></div>
-            <div class="fs-3 fw-bold font-mono lh-1 mt-2"><?= $v ?></div>
-          </div>
-        </div>
-      </div>
-    </div><?php endforeach ?>
-</div>
+                    <div class="stat-card-decoration"></div>
+                </div>
+            </div>
+        <?php endforeach; ?>
 
-<div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <span><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Peringatan Stok Suku Cadang</span>
-    <?php if ($menipis): ?>
-      <span class="badge text-bg-warning"><?= count($menipis) ?> Item Menipis</span>
-    <?php endif ?>
-  </div>
-  <div class="card-body">
-    <?php if (!$menipis): ?>
-      <div class="text-center py-4">
-        <div class="stat-icon bg-success-subtle text-success mx-auto mb-2">
-          <i class="bi bi-shield-check"></i>
+    </div>
+
+    <!-- PERINGATAN STOK -->
+    <div class="dashboard-stock-card">
+
+        <div class="stock-card-heading">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stock-heading-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div>
+                    <h5>Peringatan Stok Suku Cadang</h5>
+                    <p>Pantau barang yang perlu segera ditambahkan.</p>
+                </div>
+            </div>
+
+            <?php if ($menipis): ?>
+                <span class="stock-total">
+                    <?= count($menipis) ?> Item Menipis
+                </span>
+            <?php else: ?>
+                <span class="stock-total stock-safe">
+                    Stok Aman
+                </span>
+            <?php endif; ?>
         </div>
-        <div class="fw-semibold">Semua stok suku cadang aman</div>
-        <p class="text-muted small mb-0">Tidak ada item yang berada di bawah batas minimum saat ini.</p>
-      </div>
-    <?php else: ?>
-      <div class="d-flex flex-column gap-2">
-        <?php foreach ($menipis as $s): ?>
-          <div class="stock-alert-item d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-cpu text-warning fs-5"></i>
-              <span>Stok menipis: <strong><?= e($s['nama']) ?></strong></span>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge text-bg-warning font-mono">Sisa: <?= $s['stok'] ?></span>
-              <?php if (($_SESSION['u']['role'] ?? '') === 'Admin'): ?>
-                <a href="?p=part" class="btn btn-sm btn-outline-primary">Restok</a>
-              <?php endif ?>
-            </div>
-          </div>
-        <?php endforeach ?>
-      </div>
-    <?php endif ?>
-  </div>
+
+        <div class="stock-card-body">
+
+            <?php if (!$menipis): ?>
+
+                <div class="stock-empty">
+                    <div class="stock-empty-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h6>Semua stok dalam kondisi aman</h6>
+                    <p>Tidak ada suku cadang yang berada di bawah batas minimum.</p>
+                </div>
+
+            <?php else: ?>
+
+                <div class="stock-list">
+
+                    <?php foreach ($menipis as $s): ?>
+                        <div class="stock-row">
+
+                            <div class="stock-item-info">
+                                <div class="stock-item-icon">
+                                    <i class="bi bi-cpu"></i>
+                                </div>
+
+                                <div>
+                                    <span class="stock-item-caption">Suku Cadang</span>
+                                    <h6><?= e($s['nama']) ?></h6>
+                                </div>
+                            </div>
+
+                            <div class="stock-item-action">
+                                <span class="stock-remaining">
+                                    <i class="bi bi-exclamation-circle me-1"></i>
+                                    Sisa: <?= e($s['stok']) ?>
+                                </span>
+
+                                <?php if (($_SESSION['u']['role'] ?? '') === 'Admin'): ?>
+                                    <a href="?p=part" class="stock-restock-btn">
+                                        Restok <i class="bi bi-arrow-up-right"></i>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+
+                        </div>
+                    <?php endforeach; ?>
+
+                </div>
+
+                <?php if (($_SESSION['u']['role'] ?? '') === 'Admin'): ?>
+                    <div class="stock-footer">
+                        <span>
+                            <i class="bi bi-info-circle me-1"></i>
+                            Periksa ketersediaan suku cadang secara berkala.
+                        </span>
+                        <a href="?p=part">Kelola Suku Cadang <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                <?php endif; ?>
+
+            <?php endif; ?>
+
+        </div>
+    </div>
+
+    <div class="dashboard-footer-note">
+        <i class="bi bi-shield-check me-1"></i>
+        Sistem Informasi Manajemen Servis TeknoFix Medan
+    </div>
+
 </div>
