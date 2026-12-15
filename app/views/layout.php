@@ -29,7 +29,7 @@ if ($me) {
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/custom.css?v=2">
+  <link rel="stylesheet" href="assets/css/custom.css?v=3">
   <style>
     .navbar-sima {
       background: linear-gradient(90deg, #0f172a, #1d4ed8);

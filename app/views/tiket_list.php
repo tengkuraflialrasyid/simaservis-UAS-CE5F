@@ -289,15 +289,6 @@ foreach ($rows as $r) {
 
                     <tr>
                         <th class="text-center col-fit">Nomor Tiket</th>
-                        <th class="text-center">Pelanggan</th>
-                        <th class="text-center">Perangkat</th>
-                        <th class="text-center col-fit">Status</th>
-                    </tr>
-
-                <thead>
-
-                    <tr>
-                        <th class="text-center col-fit">Nomor Tiket</th>
                         <th class="text-start">Pelanggan</th>
                         <th class="text-start">Perangkat</th>
                         <th class="text-center col-fit">Status</th>

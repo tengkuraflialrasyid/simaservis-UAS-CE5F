@@ -1622,3 +1622,29 @@ h1, h2, h3, h4, h5, h6,
         font-size: 10px;
     }
 }
+/* TABEL TIKET SERVIS */
+#tabelTiket tbody td:nth-child(2),
+#tabelTiket tbody td:nth-child(3),
+#tabelTiket tbody td:nth-child(4) {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* STATUS TULISAN BIASA */
+#tabelTiket .status-label {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    color: #343a40 !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* HILANGKAN INDIKATOR */
+#tabelTiket .status-indicator {
+    display: none !important;
+}
