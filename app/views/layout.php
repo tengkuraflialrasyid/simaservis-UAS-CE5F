@@ -181,6 +181,7 @@ if ($me) {
 $(document).ready(function () {
 
     $('.dt').DataTable({
+        autoWidth: false,
         order: [],
 
         language: {
