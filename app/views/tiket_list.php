@@ -1,15 +1,38 @@
-<?php $opsi = function ($rows) {
-    foreach ($rows as $r)
-        echo "<option value='{$r['id']}'>" . e($r['nama']) . '</option>';
+<?php
+
+$opsi = function ($rows) {
+
+    foreach ($rows as $r) {
+
+        echo '<option value="' . (int)$r['id'] . '">' .
+            e($r['nama']) .
+            '</option>';
+
+    }
+
 };
-$counts = ['all' => count($rows), 'menunggu' => 0, 'dikerjakan' => 0, 'selesai' => 0, 'diambil' => 0];
+
+// Kelompok filter berdasarkan status persis dari alur status tiket
+$grup = [
+    'Menunggu'   => ['Diterima', 'Menunggu persetujuan biaya'],
+    'Dikerjakan' => ['Diagnosa', 'Dalam perbaikan'],
+    'Selesai'    => ['Selesai - siap diambil'],
+    'Diambil'    => ['Diambil'],
+    'Dibatalkan' => ['Dibatalkan']
+];
+
+$hitung = array_fill_keys(array_keys($grup), 0);
+
 foreach ($rows as $r) {
-    $st = strtolower($r['status'] ?? '');
-    if (str_contains($st, 'tunggu') || str_contains($st, 'terima')) $counts['menunggu']++;
-    elseif (str_contains($st, 'kerja') || str_contains($st, 'proses') || str_contains($st, 'cek')) $counts['dikerjakan']++;
-    elseif (str_contains($st, 'selesai') || str_contains($st, 'siap')) $counts['selesai']++;
-    elseif (str_contains($st, 'ambil')) $counts['diambil']++;
-} ?>
+    foreach ($grup as $nama => $daftar) {
+        if (in_array($r['status'], $daftar, true)) {
+            $hitung[$nama]++;
+            break;
+        }
+    }
+}
+
+?>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
 
@@ -231,20 +254,35 @@ foreach ($rows as $r) {
 <div class="card">
 
     <div class="card-header">
+
         <div class="filter-pills" id="ticketFilterPills">
-            <button type="button" class="filter-pill active" data-filter="">Semua <span class="pill-count"><?= $counts['all'] ?></span></button>
-            <button type="button" class="filter-pill" data-filter="Menunggu|Diterima">Menunggu <span class="pill-count"><?= $counts['menunggu'] ?></span></button>
-            <button type="button" class="filter-pill" data-filter="Dikerjakan|Proses|Pengecekan">Dikerjakan <span class="pill-count"><?= $counts['dikerjakan'] ?></span></button>
-            <button type="button" class="filter-pill" data-filter="Selesai|Siap">Selesai <span class="pill-count"><?= $counts['selesai'] ?></span></button>
-            <button type="button" class="filter-pill" data-filter="Diambil">Diambil <span class="pill-count"><?= $counts['diambil'] ?></span></button>
+
+            <button type="button" class="filter-pill active" data-filter="">
+                Semua <span class="pill-count"><?= count($rows) ?></span>
+            </button>
+
+            <?php foreach ($grup as $nama => $daftar): ?>
+
+                <button
+                    type="button"
+                    class="filter-pill"
+                    data-filter="<?= e('^\\s*(' . implode('|', array_map('preg_quote', $daftar)) . ')\\s*$') ?>"
+                >
+                    <?= e($nama) ?>
+                    <span class="pill-count"><?= $hitung[$nama] ?></span>
+                </button>
+
+            <?php endforeach ?>
+
         </div>
+
     </div>
 
     <div class="card-body">
 
         <div class="table-responsive">
 
-            <table class="table table-hover align-middle dt w-100">
+            <table id="tabelTiket" class="table table-hover align-middle dt w-100">
 
                 <thead>
 
@@ -298,16 +336,45 @@ foreach ($rows as $r) {
 
     </div>
 
-    <script>
-    document.querySelectorAll('#ticketFilterPills .filter-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('#ticketFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
+</div>
+
+<style>
+    .filter-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .filter-pill {
+        border: 1px solid var(--bs-border-color);
+        background: transparent;
+        color: var(--bs-body-color);
+        border-radius: 50rem;
+        padding: .3rem .85rem;
+        font-size: .875rem;
+        cursor: pointer;
+    }
+    .filter-pill:hover { border-color: var(--bs-primary); color: var(--bs-primary); }
+    .filter-pill.active { background: var(--bs-primary); border-color: var(--bs-primary); color: #fff; }
+    .filter-pill .pill-count {
+        display: inline-block;
+        min-width: 1.4rem;
+        margin-left: .25rem;
+        padding: 0 .4rem;
+        border-radius: 50rem;
+        background: rgba(127, 127, 127, .2);
+        font-size: .75rem;
+        text-align: center;
+    }
+    .filter-pill.active .pill-count { background: rgba(255, 255, 255, .25); }
+</style>
+
+<script>
+    document.querySelectorAll('#ticketFilterPills .filter-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('#ticketFilterPills .filter-pill').forEach(function (b) {
+                b.classList.remove('active');
+            });
             btn.classList.add('active');
+
             if (window.jQuery && $.fn.DataTable.isDataTable('#tabelTiket')) {
                 $('#tabelTiket').DataTable().column(3).search(btn.dataset.filter, true, false).draw();
             }
         });
     });
 </script>
-
-</div>
