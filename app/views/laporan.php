@@ -1,7 +1,7 @@
 <div class="mb-3">
     <h1 class="h4 text-info mb-0">Laporan Pendapatan</h1>
-    <p class="text-muted mb-0">
-        Ringkasan pendapatan servis per teknisi
+    <p class="text-black mb-0">
+        Ringkasan pendapatan servis
     </p>
 </div>
 
