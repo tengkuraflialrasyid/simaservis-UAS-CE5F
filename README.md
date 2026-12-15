@@ -1,5 +1,51 @@
 # SIMASERVIS
-Sistem manajemen servis perangkat komputer (PHP 8, MySQL/MariaDB, Bootstrap 5).
+Sistem Manajemen Servis Perangkat Komputer.
+
+# Fitur Utama
+
+### Manajemen Akses & Keamanan
+* **Multi-Role Authentication**: Pembagian hak akses khusus untuk **Admin**, **Teknisi**, dan **Pemilik**.
+* **Perlindungan Keamanan**: Dilengkapi proteksi **CSRF Token**, sanitasi output XSS (`e()`), pembatasan akses direktori inti (`app/.htaccess`), serta pengamanan folder unggahan (`uploads/.htaccess`).
+* **Split-Screen Login**: Antarmuka masuk modern dengan fitur *show/hide password*.
+
+### Antarmuka Modern (UI/UX)
+* **Design System Kustom**: Menggunakan tipografi **Plus Jakarta Sans** dan **JetBrains Mono** (untuk nomor tiket & nominal), kartu berbayang lembut (*soft elevation*), serta *soft pastel pill badges*.
+* **Dark & Light Mode**: Pengubah tema gelap/terang otomatis yang tersimpan secara persisten melalui `localStorage`.
+* **Tabel Interaktif**: Terintegrasi dengan **DataTables** untuk pencarian instan, pengurutan, dan *pagination*.
+
+### Operasional & Pelacakan Servis
+* **Dashboard KPI & Peringatan Stok**: Ringkasan statistik bulanan dengan kartu gradasi serta notifikasi otomatis apabila stok suku cadang menyentuh batas minimum.
+* **Manajemen Tiket & Quick Filter**: Penerimaan unit masuk lengkap dengan unggah foto kondisi awal perangkat serta filter cepat berdasarkan status (*Menunggu*, *Dikerjakan*, *Selesai*, *Diambil*).
+* **Pelacakan Publik Mandiri (`cek.php`)**: Pelanggan dapat memantau progres perbaikan secara *real-time* menggunakan nomor tiket tanpa perlu login, dilengkapi **Visual Progress Stepper** dan riwayat pengerjaan.
+* **Master Data & Laporan**: Pengelolaan terpusat untuk data pelanggan, suku cadang, pengguna, serta rekapitulasi performa dan pendapatan per teknisi.
+
+# Struktur Direktori (Arsitektur MVC)
+
+```text
+simaservis/
+├── app/
+│   ├── controllers/        # Logika alur aplikasi (Auth, Dashboard, Tiket, Master, Laporan, Api)
+│   ├── models/             # Query database & pengelolaan data (User, Tiket, Master, SukuCadang, Laporan)
+│   ├── views/              # Antarmuka pengguna (layout, login, dashboard, tiket, master, laporan)
+│   ├── bootstrap.php       # Inisialisasi session, koneksi DB, dan fungsi helper global
+│   ├── config.php          # Konfigurasi kredensial database
+│   └── .htaccess           # Proteksi akses langsung ke folder aplikasi
+├── assets/
+│   ├── css/custom.css      # Design tokens, dark mode, komponen modern, dan utilitas tabel
+│   └── js/app.js           # Pengelola tema (Light/Dark) & interaksi global
+├── uploads/                # Penyimpanan foto kondisi unit servis
+├── api.php                 # Endpoint API pelacakan status tiket (JSON)
+├── cek.php                 # Halaman publik pelacakan servis pelanggan
+├── database.sql            # Skema & struktur tabel database MySQL
+└── index.php               # Front controller utama aplikasi
+```
+# Tools yang Digunakan
+
+* **Backend**: PHP 8.x (Native MVC Architecture)
+* **Database**: MySQL / MariaDB (PDO)
+* **Frontend**: HTML5, CSS3, JavaScript
+* **UI Framework & Library**: Bootstrap 5.3, Bootstrap Icons, DataTables, Google Fonts
+* **Deployment**: GitHub Actions
 
 ## Instalasi (XAMPP)
 1. Salin folder `simaservis` ke `htdocs`, jalankan Apache dan MySQL.
@@ -16,8 +62,7 @@ admin, budi (Teknisi), sari (Teknisi), pemilik
 
 ## Penggunaan AI
 
-Dalam proses pengembangan SIMASERVIS, AI generatif dimanfaatkan sebagai alat bantu untuk mendukung pengerjaan proyek, terutama dalam memahami konsep pemrograman, menganalisis kebutuhan sistem, mencari solusi terhadap kendala, serta memberikan saran perbaikan.
-
+Dalam proses pengembangan SIMASERVIS, AI generatif dimanfaatkan sebagai alat bantu untuk mendukung pengerjaan proyek tersebut terutama dalam memahami konsep pemrograman, menganalisis kebutuhan sistem, mencari solusi terhadap kendala, serta memberikan saran perbaikan.
 
 **Bentuk penggunaan AI:**
 - Memberikan saran pengembangan fitur sesuai kebutuhan sistem.
@@ -31,9 +76,9 @@ Dalam proses pengembangan SIMASERVIS, AI generatif dimanfaatkan sebagai alat ban
 - "Bantu identifikasi penyebab kesalahan pada kode PHP dan berikan alternatif solusi agar fitur berjalan sesuai fungsinya."
 
 ## Pembagian tugas
-1. Bagian 1 Proses Bisnis
-2. Bagian 2 Database
-3. Bagian 3 Backend atau Coding
+1. Bagian 1 Proses Bisnis (Joy)
+2. Bagian 2 Database (Rafli)
+3. Bagian 3 Backend atau Coding (Nicholas)
 
 ## Struktur MVC
 - `app/models` query dan aturan data
