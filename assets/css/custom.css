@@ -188,3 +188,45 @@ h6,
     width: 1% !important;
     white-space: nowrap !important;
 }
+
+[data-bs-theme="dark"] {
+  --bg-body: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #1f2937;
+
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.6);
+}
+
+[data-bs-theme="dark"] .table-hover tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+[data-bs-theme="dark"] .badge.text-bg-primary   { background-color: rgba(99, 102, 241, 0.22) !important; color: #a5b4fc !important; }
+[data-bs-theme="dark"] .badge.text-bg-info      { background-color: rgba(14, 165, 233, 0.22) !important; color: #7dd3fc !important; }
+[data-bs-theme="dark"] .badge.text-bg-warning   { background-color: rgba(245, 158, 11, 0.22) !important; color: #fcd34d !important; }
+[data-bs-theme="dark"] .badge.text-bg-success   { background-color: rgba(34, 197, 94, 0.22) !important; color: #86efac !important; }
+[data-bs-theme="dark"] .badge.text-bg-danger    { background-color: rgba(239, 68, 68, 0.22) !important; color: #fca5a5 !important; }
+[data-bs-theme="dark"] .badge.text-bg-secondary { background-color: rgba(148, 163, 184, 0.2) !important; color: #cbd5e1 !important; }
+
+.btn-theme-toggle {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.btn-theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
