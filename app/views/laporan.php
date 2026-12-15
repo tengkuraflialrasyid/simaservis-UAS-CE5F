@@ -145,7 +145,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
 
-            <div class="card-header">
+            <div class="card-header text-center">
                 Grafik Jumlah Servis
             </div>
 
