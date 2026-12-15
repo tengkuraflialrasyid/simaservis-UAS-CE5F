@@ -266,6 +266,7 @@ foreach ($rows as $r) {
                 <button
                     type="button"
                     class="filter-pill"
+                    data-status="<?= e($nama) ?>"
                     data-filter="<?= e('^\\s*(' . implode('|', array_map('preg_quote', $daftar)) . ')\\s*$') ?>"
                 >
                     <?= e($nama) ?>
@@ -293,6 +294,15 @@ foreach ($rows as $r) {
                         <th class="text-center col-fit">Status</th>
                     </tr>
 
+                <thead>
+
+                    <tr>
+                        <th class="text-center col-fit">Nomor Tiket</th>
+                        <th class="text-start">Pelanggan</th>
+                        <th class="text-start">Perangkat</th>
+                        <th class="text-center col-fit">Status</th>
+                    </tr>
+
                 </thead>
 
                 <tbody>
@@ -301,7 +311,7 @@ foreach ($rows as $r) {
 
                         <tr>
 
-                            <td class="col-fit">
+                            <td class="text-center col-fit font-monospace">
                                 <a
                                     class="fw-semibold text-decoration-none"
                                     href="?p=tiket&id=<?= (int)$r['id'] ?>"
@@ -310,17 +320,17 @@ foreach ($rows as $r) {
                                 </a>
                             </td>
 
-                            <td>
+                            <td class="text-start fw-medium">
                                 <?= e($r['nama']) ?>
                             </td>
 
-                            <td>
+                            <td class="text-start">
                                 <?= e(
                                     $r['jenis_perangkat'] . ' ' . $r['merek']
                                 ) ?>
                             </td>
 
-                            <td>
+                            <td class="text-center col-fit">
                                 <?= badge($r['status']) ?>
                             </td>
 
@@ -339,29 +349,46 @@ foreach ($rows as $r) {
 </div>
 
 <style>
+    .col-fit { width: 1%; white-space: nowrap; }
     .filter-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
     .filter-pill {
-        border: 1px solid var(--bs-border-color);
-        background: transparent;
-        color: var(--bs-body-color);
+        border: 1px solid transparent;
         border-radius: 50rem;
-        padding: .3rem .85rem;
-        font-size: .875rem;
+        padding: .32rem .85rem;
+        font-size: .85rem;
+        font-weight: 500;
         cursor: pointer;
+        transition: all .15s ease;
     }
-    .filter-pill:hover { border-color: var(--bs-primary); color: var(--bs-primary); }
-    .filter-pill.active { background: var(--bs-primary); border-color: var(--bs-primary); color: #fff; }
     .filter-pill .pill-count {
         display: inline-block;
         min-width: 1.4rem;
         margin-left: .25rem;
         padding: 0 .4rem;
         border-radius: 50rem;
-        background: rgba(127, 127, 127, .2);
+        background: rgba(0, 0, 0, .08);
         font-size: .75rem;
         text-align: center;
     }
-    .filter-pill.active .pill-count { background: rgba(255, 255, 255, .25); }
+    .filter-pill.active .pill-count { background: rgba(255, 255, 255, .25); color: #fff; }
+
+    .filter-pill[data-filter=""] { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .filter-pill[data-filter=""].active, .filter-pill[data-filter=""]:hover { background: #4338ca; color: #fff; }
+
+    .filter-pill[data-status="Menunggu"] { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .filter-pill[data-status="Menunggu"].active, .filter-pill[data-status="Menunggu"]:hover { background: #d97706; color: #fff; }
+
+    .filter-pill[data-status="Dikerjakan"] { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .filter-pill[data-status="Dikerjakan"].active, .filter-pill[data-status="Dikerjakan"]:hover { background: #0284c7; color: #fff; }
+
+    .filter-pill[data-status="Selesai"] { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .filter-pill[data-status="Selesai"].active, .filter-pill[data-status="Selesai"]:hover { background: #16a34a; color: #fff; }
+
+    .filter-pill[data-status="Diambil"] { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .filter-pill[data-status="Diambil"].active, .filter-pill[data-status="Diambil"]:hover { background: #334155; color: #fff; }
+
+    .filter-pill[data-status="Dibatalkan"] { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .filter-pill[data-status="Dibatalkan"].active, .filter-pill[data-status="Dibatalkan"]:hover { background: #dc2626; color: #fff; }
 </style>
 
 <script>
