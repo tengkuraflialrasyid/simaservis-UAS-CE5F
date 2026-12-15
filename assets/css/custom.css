@@ -495,3 +495,69 @@ h6,
 [data-bs-theme="dark"] .filter-pill .pill-count {
   background-color: rgba(255, 255, 255, 0.1);
 }
+
+.filter-pill[data-filter=""] {
+  background: #eef2ff; color: #3730a3; border-color: #c7d2fe;
+}
+
+.filter-pill[data-filter=""].active {
+  background: #4338ca; color: #fff; border-color: #4338ca;
+}
+
+.filter-pill[data-filter*="Menunggu"] {
+  background: #fef3c7; color: #92400e; border-color: #fde68a;
+}
+
+.filter-pill[data-filter*="Menunggu"].active {
+  background: #d97706; color: #fff; border-color: #d97706;
+}
+
+.filter-pill[data-filter*="Dikerjakan"] {
+  background: #e0f2fe; color: #075985; border-color: #bae6fd;
+}
+
+.filter-pill[data-filter*="Dikerjakan"].active {
+  background: #0284c7; color: #fff; border-color: #0284c7;
+}
+
+.filter-pill[data-filter*="Selesai"] {
+  background: #dcfce7; color: #166534; border-color: #bbf7d0;
+}
+
+.filter-pill[data-filter*="Selesai"].active {
+  background: #16a34a; color: #fff; border-color: #16a34a;
+}
+
+.filter-pill[data-filter*="Diambil"] {
+  background: #f1f5f9; color: #334155; border-color: #cbd5e1;
+}
+
+.filter-pill[data-filter*="Diambil"].active {
+  background: #334155; color: #fff; border-color: #334155;
+}
+
+.filter-pill[data-filter*="Batal"] {
+  background: #fee2e2; color: #991b1b; border-color: #fecaca;
+}
+
+.filter-pill[data-filter*="Batal"].active {
+  background: #dc2626; color: #fff; border-color: #dc2626;
+}
+
+.filter-pill.active .pill-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.table th.col-fit,
+.table td.col-fit {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.aksi-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
