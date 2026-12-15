@@ -183,3 +183,8 @@ h6,
 .table-hover tbody tr:hover {
     background-color: #f8fafc;
 }
+
+.col-fit {
+    width: 1% !important;
+    white-space: nowrap !important;
+}
