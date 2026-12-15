@@ -1,4 +1,3 @@
-
 <?php
 
 $judul = [
@@ -23,11 +22,25 @@ $batas = [
 
 ?>
 
-<div class="mb-3">
+<?php $formTerbuka = $edit || $pesan; ?>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <h1 class="h4 mb-0">
         <i class="bi bi-<?= $judul[1] ?> me-2"></i>
         <?= $judul[0] ?>
     </h1>
+
+    <button
+        class="btn btn-primary"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#formMaster"
+        aria-expanded="<?= $formTerbuka ? 'true' : 'false' ?>"
+        aria-controls="formMaster"
+    >
+        <i class="bi bi-plus-lg me-1"></i>
+        Tambah <?= $judul[0] ?>
+    </button>
 </div>
 
 <?php if ($pesan): ?>
@@ -38,6 +51,8 @@ $batas = [
     </div>
 
 <?php endif ?>
+
+<div class="collapse <?= $formTerbuka ? 'show' : '' ?>" id="formMaster">
 
 <div class="card mb-4">
 
@@ -140,11 +155,24 @@ $batas = [
                     Batal
                 </a>
 
+            <?php else: ?>
+
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#formMaster"
+                >
+                    Batal
+                </button>
+
             <?php endif ?>
 
         </div>
 
     </form>
+
+</div>
 
 </div>
 
