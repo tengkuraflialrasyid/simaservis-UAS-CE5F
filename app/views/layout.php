@@ -124,7 +124,10 @@ if ($me) {
                 <?= e($me['role']) ?>
               </span>
             </span>
-            <a class="btn btn-sm btn-outline-light" href="?p=logout"><i class="bi bi-box-arrow-right me-1"></i>Keluar</a>
+            <form method="post" action="?p=logout" class="d-inline">
+              <?= csrf() ?>
+              <button type="submit" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
+            </form>
           </div>
         </div>
       </div>
