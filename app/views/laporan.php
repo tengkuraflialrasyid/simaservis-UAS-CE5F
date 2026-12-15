@@ -1,5 +1,5 @@
 <div class="mb-3">
-    <h1 class="h4 mb-0">Laporan Pendapatan</h1>
+    <h1 class="h4 text-info mb-0">Laporan Pendapatan</h1>
     <p class="text-muted mb-0">
         Ringkasan pendapatan servis per teknisi
     </p>
@@ -7,9 +7,9 @@
 
 <div class="card mb-3 d-print-none">
     <form class="card-body row g-2 align-items-end"><input type="hidden" name="p" value="laporan">
-        <div class="col-sm-auto"><label class="form-label small mb-1">Dari</label><input type="date" name="dari"
+        <div class="col-sm-auto"><label class="form-label text-warning small mb-1">Dari Tanggal</label><input type="date" name="dari"
                 value="<?= e($a) ?>" class="form-control"></div>
-        <div class="col-sm-auto"><label class="form-label small mb-1">Sampai</label><input type="date" name="sampai"
+        <div class="col-sm-auto"><label class="form-label text-danger small mb-1">Sampai Tanggal</label><input type="date" name="sampai"
                 value="<?= e($b) ?>" class="form-control"></div>
         <div class="col-sm-auto d-flex flex-wrap gap-2"><button class="btn btn-primary"><i
                     class="bi bi-funnel me-1"></i>Tampilkan</button>
@@ -25,7 +25,7 @@
     <div class="card-body d-flex align-items-center gap-3">
         <div class="stat-icon bg-success-subtle text-success-emphasis"><i class="bi bi-cash-coin"></i></div>
         <div>
-            <div class="text-muted small">Total pendapatan</div>
+            <div class="text-muted small text-danger">Total pendapatan</div>
             <div class="fs-3 fw-bold lh-1"><?= rp(array_sum(array_column($rows, 'pendapatan'))) ?></div>
         </div>
     </div>
@@ -36,7 +36,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
 
-            <div class="card-header text-center">
+            <div class="card-header text-center text-success">
                 Detail Pendapatan Teknisi
             </div>
 
@@ -46,9 +46,9 @@
 
                     <thead>
                         <tr>
-                            <th class="text-center">Teknisi</th>
-                            <th class="text-center">Jumlah Servis</th>
-                            <th class="text-center">Pendapatan</th>
+                            <th class="text-center text-black">Teknisi</th>
+                            <th class="text-center text-black">Jumlah Servis</th>
+                            <th class="text-center text-black">Pendapatan</th>
                         </tr>
                     </thead>
 
@@ -93,7 +93,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
 
-            <div class="card-header text-center">
+            <div class="card-header text-center text-primary">
                 Grafik Jumlah Servis
             </div>
 
