@@ -33,7 +33,7 @@
       <img src="public/css/image/TeknoFix-Logo-Horizontal.png" alt="TeknoFix Medan" class="img-fluid mb-2"
         style="max-width: 240px;">
       <h1 class="h4 text-white mt-2 mb-1">Cek Status Servis</h1>
-      <p class="small text-white-50 mb-0">TeknoFix Medan &bull; Pantau progres perbaikan unit Anda secara real-time</p>
+      <p class="small text-white-50 mb-0">TeknoFix Medan &bull; Pantau progres perbaikan secara langsung</p>
     </div>
 
     <div id="off" class="alert alert-warning py-2 small d-none">
