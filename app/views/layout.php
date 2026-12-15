@@ -120,7 +120,7 @@ if ($me) {
             <button type="button" id="themeToggle" class="btn btn-theme-toggle" title="Ganti tema">
               <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
             </button>
-            <span class="badge rounded-pill bg-muted bg-opacity-15 border border-secondary border-opacity-25 text-black fw-medium px-3 py-2 d-inline-flex align-items-center gap-1">
+            <span class="badge rounded-pill bg-light bg-opacity-15 border border-secondary border-opacity-25 text-black fw-medium px-3 py-2 d-inline-flex align-items-center gap-1">
               <i class="bi bi-person-circle"></i>
               <?php if (strcasecmp($me['nama'], $me['role']) === 0): ?>
                 <?= e($me['nama']) ?>
