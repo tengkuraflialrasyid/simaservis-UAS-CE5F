@@ -1,18 +1,15 @@
-<?php
-
-$opsi = function ($rows) {
-
-    foreach ($rows as $r) {
-
-        echo '<option value="' . (int)$r['id'] . '">' .
-            e($r['nama']) .
-            '</option>';
-
-    }
-
+<?php $opsi = function ($rows) {
+    foreach ($rows as $r)
+        echo "<option value='{$r['id']}'>" . e($r['nama']) . '</option>';
 };
-
-?>
+$counts = ['all' => count($rows), 'menunggu' => 0, 'dikerjakan' => 0, 'selesai' => 0, 'diambil' => 0];
+foreach ($rows as $r) {
+    $st = strtolower($r['status'] ?? '');
+    if (str_contains($st, 'tunggu') || str_contains($st, 'terima')) $counts['menunggu']++;
+    elseif (str_contains($st, 'kerja') || str_contains($st, 'proses') || str_contains($st, 'cek')) $counts['dikerjakan']++;
+    elseif (str_contains($st, 'selesai') || str_contains($st, 'siap')) $counts['selesai']++;
+    elseif (str_contains($st, 'ambil')) $counts['diambil']++;
+} ?>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
 
@@ -233,6 +230,16 @@ $opsi = function ($rows) {
 
 <div class="card">
 
+    <div class="card-header">
+        <div class="filter-pills" id="ticketFilterPills">
+            <button type="button" class="filter-pill active" data-filter="">Semua <span class="pill-count"><?= $counts['all'] ?></span></button>
+            <button type="button" class="filter-pill" data-filter="Menunggu|Diterima">Menunggu <span class="pill-count"><?= $counts['menunggu'] ?></span></button>
+            <button type="button" class="filter-pill" data-filter="Dikerjakan|Proses|Pengecekan">Dikerjakan <span class="pill-count"><?= $counts['dikerjakan'] ?></span></button>
+            <button type="button" class="filter-pill" data-filter="Selesai|Siap">Selesai <span class="pill-count"><?= $counts['selesai'] ?></span></button>
+            <button type="button" class="filter-pill" data-filter="Diambil">Diambil <span class="pill-count"><?= $counts['diambil'] ?></span></button>
+        </div>
+    </div>
+
     <div class="card-body">
 
         <div class="table-responsive">
@@ -290,5 +297,17 @@ $opsi = function ($rows) {
         </div>
 
     </div>
+
+    <script>
+    document.querySelectorAll('#ticketFilterPills .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#ticketFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            if (window.jQuery && $.fn.DataTable.isDataTable('#tabelTiket')) {
+                $('#tabelTiket').DataTable().column(3).search(btn.dataset.filter, true, false).draw();
+            }
+        });
+    });
+</script>
 
 </div>
