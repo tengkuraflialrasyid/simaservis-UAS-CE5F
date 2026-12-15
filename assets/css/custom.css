@@ -396,3 +396,52 @@ h6,
   background-color: var(--brand-primary);
   border: 2px solid var(--bg-surface);
 }
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-top-width: 3px;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.kpi-primary { border-top-color: #4f46e5; }
+.kpi-success { border-top-color: #16a34a; }
+.kpi-warning { border-top-color: #f59e0b; }
+
+.kpi-icon {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.kpi-primary .kpi-icon {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  box-shadow: 0 8px 16px -4px rgba(79, 70, 229, 0.4);
+}
+
+.kpi-success .kpi-icon {
+  background: linear-gradient(135deg, #15803d, #22c55e);
+  box-shadow: 0 8px 16px -4px rgba(22, 163, 74, 0.4);
+}
+
+.kpi-warning .kpi-icon {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  box-shadow: 0 8px 16px -4px rgba(245, 158, 11, 0.4);
+}
+
+.stock-alert-item {
+  background-color: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+}
