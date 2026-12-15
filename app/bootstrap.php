@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -91,20 +92,22 @@ function view($nama, $data = []) {
     require __DIR__ . '/views/layout.php';
 }
 
-// Badge status
+// Badge status minimalis
 function badge($status) {
-    $warna = [
-        'Diterima' => 'secondary',
-        'Diagnosa' => 'info',
-        'Menunggu persetujuan biaya' => 'warning',
-        'Dalam perbaikan' => 'primary',
-        'Selesai - siap diambil' => 'success',
-        'Diambil' => 'dark',
-        'Dibatalkan' => 'danger'
+    $kelas = [
+        'Diterima' => 'status-diterima',
+        'Diagnosa' => 'status-diagnosa',
+        'Menunggu persetujuan biaya' => 'status-menunggu',
+        'Dalam perbaikan' => 'status-perbaikan',
+        'Selesai - siap diambil' => 'status-selesai',
+        'Diambil' => 'status-diambil',
+        'Dibatalkan' => 'status-dibatalkan'
     ];
 
-    $class = $warna[$status] ?? 'secondary';
+    $class = $kelas[$status] ?? 'status-diterima';
 
-    return '<span class="badge text-bg-' .
-        $class . '">' . e($status) . '</span>';
+    return '<span class="status-label ' . $class . '">' .
+        '<span class="status-indicator"></span>' .
+        e($status) .
+        '</span>';
 }
