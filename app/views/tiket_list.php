@@ -242,10 +242,10 @@ $opsi = function ($rows) {
                 <thead>
 
                     <tr>
-                        <th>Nomor Tiket</th>
-                        <th>Pelanggan</th>
-                        <th>Perangkat</th>
-                        <th>Status</th>
+                        <th class="text-center col-fit">Nomor Tiket</th>
+                        <th class="text-center">Pelanggan</th>
+                        <th class="text-center">Perangkat</th>
+                        <th class="text-center col-fit">Status</th>
                     </tr>
 
                 </thead>
@@ -256,7 +256,7 @@ $opsi = function ($rows) {
 
                         <tr>
 
-                            <td>
+                            <td class="col-fit">
                                 <a
                                     class="fw-semibold text-decoration-none"
                                     href="?p=tiket&id=<?= (int)$r['id'] ?>"
