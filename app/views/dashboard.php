@@ -2,8 +2,8 @@
 $i = 0; ?>
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
   <div>
-    <h1 class="h4 mb-0">Dashboard</h1>
-    <p class="text-muted small mb-0">Ringkasan aktivitas operasional servis bulan ini</p>
+    <h1 class="h4 text-info mb-0">Dashboard</h1>
+    <p class="text-black small mb-0">Ringkasan aktivitas operasional servis bulan ini</p>
   </div>
   <span class="badge text-bg-primary px-3 py-2">
     <i class="bi bi-calendar3 me-1"></i><?= date('F Y') ?>
