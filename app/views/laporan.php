@@ -72,10 +72,13 @@
 </div>
 
 <div class="card mb-4">
-    <div class="card-body">
-        <div class="text-muted small">
-            Total pendapatan periode ini
+    <div class="card-body d-flex align-items-center gap-3">
+        <div class="stat-icon bg-success-subtle text-success-emphasis"><i class="bi bi-cash-coin"></i></div>
+        <div>
+            <div class="text-muted small">Total pendapatan</div>
+            <div class="fs-3 fw-bold lh-1"><?= rp(array_sum(array_column($rows, 'pendapatan'))) ?></div>
         </div>
+    </div>
 
         <div class="fs-3 fw-bold">
             <?= rp(array_sum(array_column($rows, 'pendapatan'))) ?>
@@ -98,9 +101,9 @@
 
                     <thead>
                         <tr>
-                            <th>Teknisi</th>
-                            <th>Jumlah Servis</th>
-                            <th>Pendapatan</th>
+                            <th class="text-center">Teknisi</th>
+                            <th class="text-center">Jumlah Servis</th>
+                            <th class="text-center">Pendapatan</th>
                         </tr>
                     </thead>
 
