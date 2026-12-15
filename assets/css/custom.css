@@ -257,3 +257,35 @@ h6,
   padding: 0 !important;
   justify-content: center;
 }
+
+.login-card {
+  max-width: 880px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.login-brand-panel {
+  background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #4f46e5 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-brand-panel::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.35), transparent 70%);
+  top: -60px;
+  right: -60px;
+}
+
+.login-feature-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+}
