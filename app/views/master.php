@@ -165,7 +165,7 @@ $batas = [
 
                         <?php endforeach ?>
 
-                        <th class="kolom-aksi">Aksi</th>
+                        <th class="text-center col-fit">Aksi</th>
 
                     </tr>
                 </thead>
@@ -200,7 +200,7 @@ $batas = [
 
                             <?php endforeach ?>
 
-                            <td class="kolom-aksi">
+                            <td class="text-center col-fit">
 
                                 <div class="aksi-wrapper">
 
