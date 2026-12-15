@@ -116,17 +116,21 @@ if ($me) {
             <?php foreach ($menu as $k => [$v, $ic])
               echo "<li class='nav-item'><a class='nav-link " . ($hal === $k ? 'active' : '') . "' href='?p=$k'><i class='bi bi-$ic me-1'></i>$v</a></li>"; ?>
           </ul>
-          <div class="d-flex align-items-center text-nowrap gap-2 text-white mt-2 mt-lg-0"><button type="button" id="themeToggle" class="btn btn-theme-toggle" title="Ganti tema">
+          <div class="d-flex align-items-center text-nowrap gap-2 gap-lg-3 text-white mt-2 mt-lg-0">
+            <button type="button" id="themeToggle" class="btn btn-theme-toggle" title="Ganti tema">
               <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
-            </button><span class="small"><i
-                class="bi bi-person-circle me-1"></i>
-              <?= e($me['nama']) ?> <span class="badge bg-light text-dark">
-                <?= e($me['role']) ?>
-              </span>
+            </button>
+            <span class="badge rounded-pill bg-white bg-opacity-15 border border-light border-opacity-25 text-white fw-medium px-3 py-2 d-inline-flex align-items-center gap-1">
+              <i class="bi bi-person-circle"></i>
+              <?php if (strcasecmp($me['nama'], $me['role']) === 0): ?>
+                <?= e($me['nama']) ?>
+              <?php else: ?>
+                <?= e($me['nama']) ?> <span class="opacity-75">(<?= e($me['role']) ?>)</span>
+              <?php endif; ?>
             </span>
-            <form method="post" action="?p=logout" class="d-inline">
+            <form method="post" action="?p=logout" class="d-inline m-0">
               <?= csrf() ?>
-              <button type="submit" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
+              <button type="submit" class="btn btn-sm btn-outline-light px-3"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
             </form>
           </div>
         </div>
