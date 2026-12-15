@@ -24,6 +24,8 @@ body {
 .halaman-login,
 .halaman-cek {
     min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
     background: linear-gradient(
         135deg,
         #38264F 0%,
