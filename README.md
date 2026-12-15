@@ -1,5 +1,17 @@
 # SIMASERVIS
-Sistem Manajemen Servis Perangkat Komputer.
+Sistem Informasi Manajemen Servis Perangkat Komputer untuk TeknoFix Medan. Proyek akhir mata kuliah Pemrograman Web, D3 Teknik Komputer, Politeknik Negeri Medan.
+| | |
+|---|---|
+| Aplikasi (URL publik) | https://tengkurafli.com/simaservis/ |
+| Halaman cek status pelanggan | https://tengkurafli.com/simaservis/cek.php |
+| Repositori | https://github.com/tengkuraflialrasyid/simaservis-UAS-CE5F |
+| Video demo |  |
+
+## Deskripsi
+
+TeknoFix Medan adalah usaha servis laptop, PC, printer, dan perangkat jaringan dengan 2 teknisi, 1 admin, dan sekitar 15 unit masuk per hari. Pencatatan sebelumnya memakai buku tulis dan grup WhatsApp, sehingga nota hilang, pelanggan harus menelepon untuk menanyakan progres, stok suku cadang tidak terpantau, dan pemilik tidak punya laporan.
+
+SIMASERVIS menangani penerimaan unit, pelacakan status servis, pengelolaan stok suku cadang, pembayaran dan nota, serta laporan. Pelanggan dapat mengecek status servis sendiri lewat nomor tiket tanpa login.
 
 # Fitur Utama
 
