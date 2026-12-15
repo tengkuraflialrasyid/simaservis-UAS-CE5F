@@ -1,77 +1,27 @@
-
-<div class="mb-4">
-    <h1 class="h4 mb-1">Laporan Pendapatan</h1>
+<div class="mb-3">
+    <h1 class="h4 mb-0">Laporan Pendapatan</h1>
     <p class="text-muted mb-0">
         Ringkasan pendapatan servis per teknisi
     </p>
 </div>
 
-<div class="card mb-4">
-    <form method="get" class="card-body row g-3 align-items-end">
-
-        <input type="hidden" name="p" value="laporan">
-
-        <div class="col-md-3">
-            <label class="form-label">Tanggal Dari</label>
-
-            <input
-                type="date"
-                name="dari"
-                class="form-control"
-                value="<?= e($a) ?>"
-                required
-            >
+<div class="card mb-3 d-print-none">
+    <form class="card-body row g-2 align-items-end"><input type="hidden" name="p" value="laporan">
+        <div class="col-sm-auto"><label class="form-label small mb-1">Dari</label><input type="date" name="dari"
+                value="<?= e($a) ?>" class="form-control"></div>
+        <div class="col-sm-auto"><label class="form-label small mb-1">Sampai</label><input type="date" name="sampai"
+                value="<?= e($b) ?>" class="form-control"></div>
+        <div class="col-sm-auto d-flex flex-wrap gap-2"><button class="btn btn-primary"><i
+                    class="bi bi-funnel me-1"></i>Tampilkan</button>
+            <button class="btn btn-success" name="csv" value="1"><i class="bi bi-file-earmark-excel me-1"></i>Ekspor
+                Excel (CSV)</button>
+            <button type="button" class="btn btn-outline-dark" onclick="print()"><i
+                    class="bi bi-printer me-1"></i>PDF</button>
         </div>
-
-        <div class="col-md-3">
-            <label class="form-label">Tanggal Sampai</label>
-
-            <input
-                type="date"
-                name="sampai"
-                class="form-control"
-                value="<?= e($b) ?>"
-                min="<?= e($a) ?>"
-                required
-            >
-        </div>
-
-        <div class="col-md-6 d-flex flex-wrap gap-2">
-
-            <button
-                type="submit"
-                class="btn btn-primary"
-            >
-                <i class="bi bi-funnel me-1"></i>
-                Tampilkan
-            </button>
-
-            <button
-                type="submit"
-                name="format"
-                value="xlsx"
-                class="btn btn-success"
-            >
-                <i class="bi bi-file-earmark-excel me-1"></i>
-                Excel (.xlsx)
-            </button>
-
-            <button
-                type="submit"
-                name="format"
-                value="pdf"
-                class="btn btn-outline-danger"
-            >
-                <i class="bi bi-file-earmark-pdf me-1"></i>
-                PDF
-            </button>
-
-        </div>
-
     </form>
 </div>
 
-<div class="card mb-4">
+<div class="card mb-3">
     <div class="card-body d-flex align-items-center gap-3">
         <div class="stat-icon bg-success-subtle text-success-emphasis"><i class="bi bi-cash-coin"></i></div>
         <div>
@@ -79,14 +29,9 @@
             <div class="fs-3 fw-bold lh-1"><?= rp(array_sum(array_column($rows, 'pendapatan'))) ?></div>
         </div>
     </div>
-
-        <div class="fs-3 fw-bold">
-            <?= rp(array_sum(array_column($rows, 'pendapatan'))) ?>
-        </div>
     </div>
-</div>
 
-<div class="row g-4">
+<div class="row g-3">
 
     <div class="col-lg-6">
         <div class="card h-100">
@@ -107,7 +52,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody class="text-center align-middle">
 
                         <?php if (!$rows): ?>
 
