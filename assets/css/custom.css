@@ -1182,3 +1182,443 @@ h1, h2, h3, h4, h5, h6,
   gap: 0.35rem;
   white-space: nowrap;
 }
+
+/* =========================================
+   DASHBOARD TEKNOFIX - MODERN PURPLE
+========================================= */
+
+.dashboard-page {
+    --dash-purple: #70518f;
+    --dash-dark: #38264f;
+    --dash-lavender: #f3eef8;
+    --dash-border: #e9e2f0;
+    --dash-muted: #82778d;
+    color: #332b3d;
+}
+
+/* HEADER */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.dashboard-eyebrow {
+    color: #8064a2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dashboard-heading h1 {
+    color: #38264f;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 7px 0 5px;
+}
+
+.dashboard-heading p {
+    color: #82778d;
+    font-size: 13px;
+    margin: 0;
+}
+
+.dashboard-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    background: #fff;
+    border: 1px solid var(--dash-border);
+    border-radius: 10px;
+    color: #70518f;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(56, 38, 79, .04);
+}
+
+/* STATISTICS */
+
+.dashboard-stat-card {
+    min-height: 145px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--dash-border);
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(56, 38, 79, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(56, 38, 79, .09);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-card-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.stat-card-label {
+    color: #71677c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.stat-card-value {
+    position: relative;
+    z-index: 1;
+    margin-top: 17px;
+    color: #30263c;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+}
+
+/* VARIASI WARNA KARTU */
+
+.dashboard-stat-card.masuk {
+    border-top: 3px solid #8064a2;
+}
+
+.dashboard-stat-card.masuk .stat-card-icon {
+    background: #f0e9f7;
+    color: #8064a2;
+}
+
+.dashboard-stat-card.selesai {
+    border-top: 3px solid #36a58a;
+}
+
+.dashboard-stat-card.selesai .stat-card-icon {
+    background: #e7f5ef;
+    color: #299477;
+}
+
+.dashboard-stat-card.pendapatan {
+    border-top: 3px solid #d69b42;
+}
+
+.dashboard-stat-card.pendapatan .stat-card-icon {
+    background: #fff4e3;
+    color: #c48a2f;
+}
+
+.stat-card-decoration {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -35px;
+    bottom: -55px;
+    border-radius: 50%;
+    background: rgba(128, 100, 162, .055);
+}
+
+/* STOCK PANEL */
+
+.dashboard-stock-card {
+    background: #fff;
+    border: 1px solid var(--dash-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(56, 38, 79, .035);
+}
+
+.stock-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 23px;
+    border-bottom: 1px solid #eee9f3;
+}
+
+.stock-heading-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2edf7;
+    color: #8064a2;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.stock-card-heading h5 {
+    color: #38264f;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.stock-card-heading p {
+    color: #91869d;
+    font-size: 11px;
+    margin: 0;
+}
+
+.stock-total {
+    padding: 7px 12px;
+    background: #fff4e3;
+    border: 1px solid #f2dfbd;
+    border-radius: 7px;
+    color: #a8752d;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.stock-total.stock-safe {
+    background: #e9f6ef;
+    border-color: #d0eadb;
+    color: #28845e;
+}
+
+.stock-card-body {
+    padding: 18px 22px;
+}
+
+.stock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.stock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 15px;
+    background: #fcfbfd;
+    border: 1px solid #eee9f3;
+    border-radius: 9px;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.stock-row:hover {
+    background: #f8f5fb;
+    border-color: #d9cce7;
+}
+
+.stock-item-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.stock-item-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #f2edf7;
+    color: #8064a2;
+    font-size: 17px;
+}
+
+.stock-item-caption {
+    color: #9b91a5;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.stock-item-info h6 {
+    color: #40354c;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 3px 0 0;
+}
+
+.stock-item-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.stock-remaining {
+    padding: 7px 10px;
+    background: #fff4e3;
+    color: #a8752d;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.stock-restock-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid #d9cce7;
+    border-radius: 6px;
+    color: #70518f;
+    background: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.stock-restock-btn:hover {
+    color: #fff;
+    background: #70518f;
+    border-color: #70518f;
+}
+
+.stock-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid #eee9f3;
+    color: #92889d;
+    font-size: 11px;
+}
+
+.stock-footer a {
+    color: #70518f;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.stock-footer a:hover {
+    color: #38264f;
+}
+
+/* EMPTY STOCK */
+
+.stock-empty {
+    text-align: center;
+    padding: 32px 15px;
+}
+
+.stock-empty-icon {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: #e9f6ef;
+    color: #299477;
+    font-size: 25px;
+}
+
+.stock-empty h6 {
+    color: #38264f;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.stock-empty p {
+    color: #91869d;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* FOOTER */
+
+.dashboard-footer-note {
+    margin-top: 20px;
+    color: #a197ab;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-stat-card {
+        min-height: 125px;
+        padding: 18px;
+    }
+
+    .stat-card-value {
+        font-size: 25px;
+    }
+
+    .stock-card-heading {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .stock-card-body {
+        padding: 13px;
+    }
+
+    .stock-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stock-item-action {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .stock-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .stock-card-heading {
+        flex-wrap: wrap;
+    }
+
+    .stock-item-action {
+        justify-content: space-between;
+    }
+
+    .stock-remaining,
+    .stock-restock-btn {
+        font-size: 10px;
+    }
+}
