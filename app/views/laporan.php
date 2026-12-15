@@ -25,7 +25,7 @@
     <div class="card-body d-flex align-items-center gap-3">
         <div class="stat-icon bg-success-subtle text-success-emphasis"><i class="bi bi-cash-coin"></i></div>
         <div>
-            <div class="text-muted small text-danger">Total pendapatan</div>
+            <div class="small text-danger">Total pendapatan</div>
             <div class="fs-3 fw-bold lh-1"><?= rp(array_sum(array_column($rows, 'pendapatan'))) ?></div>
         </div>
     </div>
