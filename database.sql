@@ -28,6 +28,14 @@ INSERT INTO pelanggan (nama,no_hp,email,alamat) VALUES
 ('Bayu Kurniawan','081200000009','bayu@example.com','Jl. Perjuangan No. 14, Medan'),
 ('Dewi Maharani','081200000010','dewi@example.com','Jl. Karya No. 30, Medan');
 
+INSERT INTO pelanggan (nama, no_hp, email, alamat) VALUES
+('Nadia Putri', '081200000011', 'nadia.putri@example.com', 'Jl. Setia Jadi No. 18, Medan'),
+('Arif Ramadhan', '081200000012', 'arif.ramadhan@example.com', 'Jl. Karya Wisata No. 25, Medan'),
+('Dinda Permata', '081200000013', 'dinda.permata@example.com', 'Jl. Jamin Ginting No. 42, Medan'),
+('Rafi Alfarizi', '081200000014', 'rafi.alfarizi@example.com', 'Jl. Ahmad Yani No. 16, Binjai'),
+('Citra Amelia', '081200000015', 'citra.amelia@example.com', 'Jl. Medan-Batang Kuis No. 32, Deli Serdang');
+
+
 INSERT INTO suku_cadang (kode,nama,kategori,stok,stok_minimum,harga)
 WITH RECURSIVE s(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM s WHERE n<20)
 SELECT CONCAT('SP',n), CONCAT(ELT(1+MOD(n,4),'RAM','SSD','Keyboard','Adaptor'),' tipe ',n), ELT(1+MOD(n,4),'RAM','SSD','Keyboard','Adaptor'), 2+MOD(n*3,14), 3, 100000+n*15000 FROM s;
