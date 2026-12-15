@@ -230,3 +230,30 @@ h6,
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
+
+.btn-sm {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.navbar-sima .navbar-brand,
+.navbar-sima .nav-link,
+.navbar-sima .btn {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.navbar-sima .nav-link {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.btn-theme-toggle {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 !important;
+  justify-content: center;
+}
