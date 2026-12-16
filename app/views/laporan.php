@@ -13,10 +13,8 @@
                 value="<?= e($b) ?>" class="form-control"></div>
         <div class="col-sm-auto d-flex flex-wrap gap-2"><button class="btn btn-primary"><i
                     class="bi bi-funnel me-1"></i>Tampilkan</button>
-            <button class="btn btn-success" name="csv" value="1"><i class="bi bi-file-earmark-excel me-1"></i>Ekspor
-                Excel (CSV)</button>
-            <button type="button" class="btn btn-outline-dark" onclick="print()"><i
-                    class="bi bi-printer me-1"></i>PDF</button>
+            <a class="btn btn-success" href="?p=laporan&dari=<?= e($a) ?>&sampai=<?= e($b) ?>&format=xlsx"><i class="bi bi-file-earmark-excel me-1"></i>Ekspor Excel</a>
+            <a class="btn btn-outline-dark" href="?p=laporan&dari=<?= e($a) ?>&sampai=<?= e($b) ?>&format=pdf"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</a>
         </div>
     </form>
 </div>

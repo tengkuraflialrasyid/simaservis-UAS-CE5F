@@ -15,6 +15,16 @@ jobs:
       - name: Ambil kode terbaru
         uses: actions/checkout@v4
 
+      - name: Pasang PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, gd, zip, xml, dom
+          tools: composer:v2
+
+      - name: Pasang dependensi Composer (PhpSpreadsheet dan Dompdf)
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
       - name: Upload ke hosting
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
